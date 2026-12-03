@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZotixAI — прототип</title>
+<style>
+:root{--bg:#0B0D10;--card:#12151B;--bd:#1F242D;--tx:#E4E7EB;--mu:#8691A0;--ac:#38E0A6;--ac2:#0E3B2E;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.55 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{display:grid;grid-template-columns:268px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--bd);padding:16px 12px;display:flex;flex-direction:column;gap:6px;background:#0D1014}
+.logo{font-weight:700;font-size:17px;letter-spacing:-.3px;padding:4px 8px 10px}.logo i{font-style:normal;color:var(--ac)}
+.proj{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.proj small,.lbl{color:var(--mu);font-size:12px}
+input,textarea,select{width:100%;background:#0D1014;border:1px solid var(--bd);color:var(--tx);border-radius:6px;padding:8px 10px;font:inherit;outline:none}
+input:focus,textarea:focus,select:focus,button:focus-visible{border-color:var(--ac);outline:1px solid var(--ac)}
+textarea{resize:vertical;min-height:70px}
+.grp{color:var(--mu);font-size:12px;padding:10px 8px 2px}
+.nav{background:none;border:0;color:var(--tx);text-align:left;padding:8px 10px;border-radius:6px;cursor:pointer;font:inherit;display:flex;gap:8px;align-items:center}
+.nav:hover{background:#171B22}.nav.on{background:var(--ac2);color:var(--ac)}
+main{padding:22px 26px;min-width:0}
+h1{font-size:20px;margin:0 0 4px;letter-spacing:-.3px}.sub{color:var(--mu);margin:0 0 18px}
+.cols{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:14px}
+.fld{margin-bottom:12px}.fld .lbl{display:block;margin-bottom:4px}
+.btn{background:var(--ac);color:#04130D;border:0;border-radius:6px;padding:9px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:wait}
+.ghost{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:6px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+.ghost:hover{border-color:var(--ac);color:var(--ac)}
+.blk{margin-bottom:12px}.blk h3{margin:0;font-size:14px}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.txt{white-space:pre-wrap;color:#CBD1D9;max-width:78ch}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.empty{color:var(--mu);border:1px dashed var(--bd);border-radius:8px;padding:34px;text-align:center}
+.chat{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;max-width:820px}
+.m{padding:10px 12px;border-radius:8px;white-space:pre-wrap;max-width:92%}
+.m.u{align-self:flex-end;background:var(--ac2);border:1px solid #14543F}.m.b{background:var(--card);border:1px solid var(--bd)}
+.pre{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.row{display:flex;gap:8px;max-width:820px}
+.toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#04130D;padding:8px 12px;border-radius:6px;font-weight:600}
+.top,.scrim{display:none}#res{scroll-margin-top:64px}
+@media(max-width:860px){.app{display:block}.top{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;align-items:center;gap:10px;padding:8px 12px;background:#0D1014;border-bottom:1px solid var(--bd)}.top b{font-size:15px}.top .ghost{font-size:20px;padding:2px 12px;min-height:40px}aside{position:fixed;z-index:40;top:0;bottom:0;left:0;width:84%;max-width:320px;overflow-y:auto;padding-top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-102%);transition:transform .2s}aside.open{transform:none}.scrim.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30}.cols{grid-template-columns:1fr}main{padding:14px 14px 96px}h1{font-size:18px}input,textarea,select{font-size:16px}.btn,.ghost,.nav{min-height:42px}.bh{flex-wrap:wrap}.m{max-width:100%}.card{padding:12px}.row{position:fixed;left:0;right:0;bottom:0;max-width:none;background:#0D1014;border-top:1px solid var(--bd);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));z-index:10}.toast{bottom:84px}}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+@media(min-width:861px){aside{position:sticky;top:0;height:100vh;overflow-y:auto}}
+.lg{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--ac);color:#04130D;margin-right:8px;font-weight:800}
+.hub{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+.tc{display:flex;gap:14px;margin-bottom:12px;cursor:pointer}.tc:hover,.art:hover{border-color:var(--ac)}
+.ico{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:22px}.ico.sm{width:34px;height:34px;font-size:17px;background:var(--ac2)}
+.mu{color:var(--mu);font-size:13px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font:inherit;font-size:12px;color:var(--mu);border:1px solid var(--bd);border-radius:999px;padding:3px 10px;background:none}
+.btnchip{cursor:pointer;color:var(--tx);min-height:0!important}.chip.on{background:var(--ac2);color:var(--ac);border-color:var(--ac)}
+.pill{font-size:11px;color:var(--mu);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;white-space:nowrap}.pill.ok{color:var(--ac);border-color:var(--ac)}
+.art{display:flex;gap:10px;align-items:center;margin-bottom:8px;padding:10px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.big{font-size:24px;font-weight:700}.hd{margin:6px 0 8px;font-size:14px}
+.badge{background:var(--ac);color:#04130D;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px}
+.prog{height:6px;background:var(--bd);border-radius:4px;margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ac)}
+.me{display:flex;gap:10px;align-items:center;padding:8px}.av{width:34px;height:34px;border-radius:50%;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-weight:700}
+.ac{display:flex;gap:12px;align-items:center;margin-bottom:10px;max-width:640px}.ac.no{opacity:.55}
+@media(max-width:860px){.hub,.stats{grid-template-columns:1fr}}
+[data-theme=light] .badge,[data-theme=light] .lg{color:#fff}
+@media(max-width:860px){body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0D1014;z-index:25}[data-theme=light] body::before{background:#FBFCFD}}
+.txt,.m{overflow-wrap:anywhere}
+:root[data-theme=light]{--bg:#F6F7F9;--card:#FFFFFF;--bd:#DDE1E7;--tx:#14181F;--mu:#5E6877;--ac:#0B8A60;--ac2:#DDF5EB;color-scheme:light}
+[data-theme=light] aside,[data-theme=light] .top,[data-theme=light] .row{background:#FBFCFD}
+[data-theme=light] input,[data-theme=light] textarea,[data-theme=light] select{background:#fff}
+[data-theme=light] .nav:hover{background:#EEF1F4}
+[data-theme=light] .btn,[data-theme=light] .toast{color:#fff}
+[data-theme=light] .txt{color:#2A313C}
+[data-theme=light] .m.u{border-color:#A9DFC8}
+[data-theme=light] .scrim.on{background:rgba(0,0,0,.35)}
+body{background:radial-gradient(900px 480px at 88% -8%,color-mix(in srgb,var(--ac) 16%,transparent),transparent),var(--bg)}
+aside{backdrop-filter:blur(10px)}
+.card{border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.14);transition:transform .15s,border-color .15s,box-shadow .15s}
+.tc:hover,.art:hover{transform:translateY(-2px);box-shadow:0 12px 30px -14px color-mix(in srgb,var(--ac) 55%,transparent)}
+.nav{border-radius:10px;transition:background .15s,color .15s}.nav.on{box-shadow:inset 3px 0 0 var(--ac);font-weight:600}
+.btn{background:linear-gradient(135deg,var(--ac),#3aa9e8);border-radius:10px;box-shadow:0 6px 18px -8px color-mix(in srgb,var(--ac) 70%,transparent);transition:transform .12s,filter .12s}.btn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.ghost{border-radius:8px;transition:all .15s}
+.ico{border-radius:12px}.lg{background:linear-gradient(135deg,var(--ac),#3aa9e8)}
+.stats .card{background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--ac) 9%,var(--card)))}
+.big{background:linear-gradient(90deg,var(--ac),#5ab8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prog i{background:linear-gradient(90deg,var(--ac),#5ab8ff);border-radius:99px}
+.m{border-radius:14px;line-height:1.6}.m.u{background:linear-gradient(135deg,var(--ac2),color-mix(in srgb,var(--ac) 18%,var(--ac2)))}
+.cp{display:block;margin-top:8px;font-size:11px;padding:3px 9px;min-height:0!important}
+.lvl{display:inline-block;margin-top:3px;font-size:11px;color:var(--ac);background:var(--ac2);border-radius:999px;padding:1px 9px}
+.chip,.pill{border-radius:999px}.btnchip:hover{border-color:var(--ac);color:var(--ac)}
+input,textarea,select{border-radius:10px;transition:border-color .15s}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:99px}
+@media(prefers-reduced-motion:no-preference){main>div{animation:zfade .3s ease}.m{animation:zpop .22s ease}.toast{animation:zpop .2s ease}@keyframes zfade{from{opacity:0;transform:translateY(8px)}}@keyframes zpop{from{opacity:0;transform:translateY(6px) scale(.98)}}}
+</style></head>
+<body><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+/* Автономный режим: если страница открыта не в claude.ai, ИИ работает через ваш API-ключ Anthropic */
+if(!window.claude){window.claude={use:async()=>async(msgs,opt)=>{
+  let key=null;try{key=localStorage.getItem('zotix_api_key')}catch(e){}
+  if(!key){key=(prompt('Вставьте ваш API-ключ Anthropic (sk-ant-...). Он сохранится только в этом браузере.')||'').trim();
+    if(!key)throw new Error('Нужен API-ключ Anthropic: console.anthropic.com → API Keys.');
+    try{localStorage.setItem('zotix_api_key',key)}catch(e){}}
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1500,messages:msgs})});
+  const d=await r.json();
+  if(!r.ok){if(r.status==401){try{localStorage.removeItem('zotix_api_key')}catch(e){}}
+    throw new Error((d.error&&d.error.message)||('Ошибка '+r.status))}
+  const text=(d.content||[]).map(x=>x.text||'').join('');
+  if(opt&&opt.onText)opt.onText({text});
+  return{text};
+}}}
+</script>
+<script>
+const {useState,useEffect}=React,h=React.createElement;
+const L=(f,k,d)=>(f[k]&&f[k].trim())||d;
+const TOOLS={
+product:{n:'Конструктор продукта',i:'📦',F:[['niche','Ниша / экспертность','Нутрициология для офисных сотрудников'],['aud','ЦА и главная проблема','Женщины 30–40, постоянная усталость к 15:00','a'],['res','Результат клиента (точка Б)','−6 кг и стабильная энергия за 8 недель'],['fmt','Формат и чек','Групповой курс, $499']],
+gen:(f,p)=>{const n=L(f,'niche',p.niche),a=L(f,'aud','ЦА проекта'),r=L(f,'res','измеримый результат');return[
+['Суть оффера и позиционирование',`Для: ${a}.\nРезультат: ${r}.\nМеханизм: пошаговая система «замер → корректировка → фиксация» с еженедельной проверкой по цифрам, а не по самочувствию.`],
+['Продуктовая матрица',`Трипваер ($19): разбор текущих показателей и план на 7 дней. Цель — первый платёж и данные о клиенте.\nОсновной (${L(f,'fmt','$499')}): полная система, ${n}.\nVIP ($1 190): личное сопровождение 8 недель, 2 созвона в неделю.\nПереход: трипваер → основной при выполнении 5 из 7 заданий; основной → VIP на 3-й неделе при отставании от плана.`],
+['Архитектура продукта',`Модуль 1 (неделя 1–2): базовая диагностика. Результат: заполненная карта показателей и 3 исправленные привычки.\nМодуль 2 (неделя 3–5): рабочий режим. Результат: недельное меню и график, подтверждённые отчётом.\nМодуль 3 (неделя 6–8): закрепление. Результат: −${'6'} кг по замеру и сценарий поддержки на 3 месяца.`],
+['Смыслы, отстройка, возражения',`Отстройка: у конкурентов — теория и чат, у нас — контрольные точки с цифрами каждую неделю.\nВозражение «не хватит времени»: задания ≤ 20 минут, формат под рабочий график.\nВозражение «уже пробовала»: на входе разбираем, почему прошлые попытки не сработали.\nВозражение «дорого»: чек = 2 визита к профильному врачу, результат фиксируется замерами.`]]}},
+warm:{n:'Конструктор прогрева',i:'🔥',F:[['prod','Продукт и цена','Курс по запуску, $690'],['pain','Главная боль / запрос ЦА','Нет заявок с Instagram, 0–2 клиента в месяц','a'],['days','Длительность','7',0,['5','7','14']],['fmt','Основной формат','Reels + Stories',0,['Stories','Reels + Stories','Telegram-канал']]],
+gen:(f)=>{const n=+L(f,'days','7'),pain=L(f,'pain','боль ЦА'),S=[['Этап 1: Актуализация проблемы и диагностика','Показать цену проблемы в деньгах и времени','Страх потери'],['Этап 2: Причины и ложные решения','Разобрать 3 типовых «решения», которые не работают','Узнавание'],['Этап 3: Кейсы, доказательства, методология','Показать до/после с цифрами и шаги метода','Социальное доказательство'],['Этап 4: Ажиотаж и предзапись','Открыть список ожидания, ограничить места','Дефицит']];const g=S.map(s=>[s[0],[]]);
+for(let d=1;d<=n;d++){const k=Math.min(3,Math.floor((d-1)*4/n)),s=S[k];g[k][1].push(`День ${d}. Мысль: ${s[1]} («${pain}»).\nТриггер: ${s[2]}.\nСценарий: хук (3 сек) → факт/цифра → микрокейс → вопрос в Stories.\nПереход: «Завтра покажу, что именно ломает результат».`)}
+return g.map(x=>[x[0],x[1].join('\n\n')||'—'])}},
+sale:{n:'Конструктор окон продаж',i:'🪟',F:[['prod','Продукт и оффер','Наставничество, 3 места, $2 400'],['type','Тип окна','Основное окно 48–72 часа',0,['Предзапись','Основное окно 48–72 часа','Дожим последнего дня']],['obj','Страхи и возражения','Дорого, нет времени, вдруг не получится','a']],
+gen:(f)=>{const p=L(f,'prod','продукт');return[
+['Архитектура окна',`Утро (09:00): сторис с итогом прогрева + прямая ссылка на анкету.\nДень (14:00): разбор 2 кейсов с цифрами, ответы на вопросы в директе.\nВечер (20:00): эфир 30 минут, условия, бонус за решение до 23:59.`],
+['Сценарий открытия',`Хук: «Сегодня открываю ${p}. Мест ограничено.»\nПрезентация: результат → механизм → 2 кейса.\nУсловия: цена, число мест, что входит.\nДедлайн: конкретная дата и час.\nCTA: слово-кодовое в директ.`],
+['Отработка возражений',`«Дорого»: считаем окупаемость — результат клиента покрывает чек за N недель.\n«Нет времени»: нагрузка — 3 часа в неделю, расписание фиксируется на созвоне.\n«А вдруг не получится»: приводим 2 кейса с похожей стартовой точкой и условия поддержки.`],
+['Закрытие окна (дожим)',`За 3 часа: «Осталось N мест, цена вернётся к стандартной».\nЗа 1 час: список того, что клиент теряет — бонус, цена, место в группе.\nПосле дедлайна: честное закрытие и ссылка на список ожидания.`]]}},
+prof:{n:'Упаковка профиля Instagram',i:'📸',F:[['niche','Ниша и продукт','Продюсер запусков для экспертов'],['aud','Целевая аудитория','Эксперты с доходом до $3 000 в месяц','a'],['fact','Главный факт / кейс','12 запусков, $360K выручки клиентов'],['cta','Целевое действие','Директ',0,['Директ','Воронка','Сайт']]],
+gen:(f)=>{const n=L(f,'niche','ниша'),k=L(f,'fact','кейс'),c=L(f,'cta','Директ');return[
+['Имя профиля (SEO)',`1. ${n.split(' ').slice(0,3).join(' ')} | Имя\n2. Имя — ${n.split(' ')[0]} для экспертов\n3. Имя | запуски без слива`],
+['3 варианта Bio (≤150 символов)',`1. ${k}. Запуск под ключ за 30 дней.\nПишите «ЗАПУСК» в ${c} ⬇\n\n2. Делаю запуски экспертам. ${k}\nРазбор вашего оффера — в ${c}\n\n3. Продюсер. ${k}\nПрограмма запуска → ${c}`],
+['Актуальные (5 папок)',`Кейсы: 3 истории с цифрами до/после.\nСистема: 4 шага метода.\nПродукт: что входит, цена, для кого.\nОтзывы: скрины с именами и результатом.\nКак начать: 3 шага к заявке.`],
+['3 закрепа',`1. «Почему 8 из 10 запусков не окупаются» — хук-цифра, 3 причины, CTA в директ.\n2. Кейс: ${k} — до/после, что сделано, CTA.\n3. «Как устроена система запуска» — схема на 5 шагов, CTA на разбор.`]]}}};
+const MD=b=>b.map(x=>`## ${x[0]}\n${x[1]}`).join('\n\n');
+const PRE=['Разбей мой оффер на жёсткие боли ЦА','Найди дыры в воронке запуска','Сформируй 5 триггерных заходов для Reels','Придумай оффер для моего продукта','Составь план прогрева на 7 дней','Напиши продающий пост для Instagram'];
+const BOT={0:'Боли ЦА (от острой к фоновой):\n1. Потеря денег: слив бюджета без заявок.\n2. Потеря времени: 3+ месяца без результата.\n3. Страх повторить прошлую неудачу.\n4. Недоверие к экспертам.\nЧтобы довести до формулировок, нужны: 1) продукт и цена; 2) главный результат клиента; 3) 2 прошлых возражения; 4) канал трафика.',1:'Типовые дыры воронки:\n| Этап | Дыра | Проверка |\n|---|---|---|\n| Охват | Нет оффера в шапке | Конверсия в подписку <1% |\n| Прогрев | Нет кейсов до продажи | Ответы в директ <2% |\n| Окно | Нет дедлайна | Продажи в последний день <30% |\nДля точного аудита нужны: цена, трафик в неделю, конверсия в заявку.',2:'5 заходов:\n1. «Ты потеряла $N, пока ждала подходящего момента»\n2. «3 ошибки, из-за которых запуск не окупается»\n3. «Почему твой оффер не покупают»\n4. «Было 0 заявок → стало N за 14 дней»\n5. «Не делай так перед запуском»\nУточните продукт и ЦА — адаптирую под них.'};
+function useCopy(){const[t,s]=useState('');return[t,x=>{try{navigator.clipboard.writeText(x).catch(()=>0)}catch(e){}s('Скопировано');setTimeout(()=>s(''),1200)}]}
+function Blocks({b,copy}){return b.map((x,i)=>h('div',{className:'card blk',key:i},h('div',{className:'bh'},h('h3',null,x[0]),h('button',{className:'ghost',onClick:()=>copy(x[0]+'\n'+x[1])},'Копировать блок')),h('div',{className:'txt'},x[1])))}
+function Studio({k,p,save,copy}){const T=TOOLS[k],[f,sf]=useState({}),[res,sr]=useState(null),[busy,sb]=useState(false);
+const run=()=>{window.dispatchEvent(new Event('zgen'));sb(true);setTimeout(()=>{sr(T.gen(f,p));sb(false);setTimeout(()=>{const e=document.getElementById('res');e&&innerWidth<=860&&e.scrollIntoView({behavior:'smooth'})},60)},800)};
+return h('div',null,h('h1',null,T.n),h('p',{className:'sub'},'Контекст проекта: '+p.name+' · '+p.niche+' · '+p.prod),
+h('div',{className:'cols'},h('div',{className:'card'},T.F.map(d=>h('div',{className:'fld',key:d[0]},h('label',{className:'lbl'},d[1]),d[4]?h('select',{value:f[d[0]]||d[4][d[0]=='days'?1:0],onChange:e=>sf({...f,[d[0]]:e.target.value})},d[4].map(o=>h('option',{key:o},o))):h(d[3]?'textarea':'input',{placeholder:d[2],value:f[d[0]]||'',onChange:e=>sf({...f,[d[0]]:e.target.value})}))),h('button',{className:'btn',disabled:busy,onClick:run},busy?'Генерация…':'Сгенерировать систему')),
+h('div',{id:'res'},res?h('div',null,h('div',{className:'bar'},h('button',{className:'ghost',onClick:()=>copy(MD(res))},'Скопировать всё в Markdown'),h('button',{className:'ghost',onClick:()=>save(T.n,res)},'Сохранить в проект')),h(Blocks,{b:res,copy})):h('div',{className:'empty'},'Заполните бриф слева и нажмите «Сгенерировать систему». Демо-режим: ответы собираются из шаблонов.'))))}
+function Chat({p}){const[m,sm]=useState([]),[v,sv]=useState(''),[busy,sb]=useState(false),[S,sS]=useState(null);useEffect(()=>{try{window.claude.use('sample').then(x=>sS(()=>x)).catch(()=>0)}catch(e){}},[]);useEffect(()=>{if(m.length)window.scrollTo({top:document.body.scrollHeight})},[m]);
+const ask=async(t,S0)=>{const SM=S0||S;const hist=[...m,{r:'u',t}];sm([...hist,{r:'b',t:'…'}]);sv('');sb(true);const SYS='Ты — AI-помощник ZotixAI: универсальный ассистент и по совместительству жёсткий директор по маркетингу и продюсер запусков. На любые вопросы (приветствия, обычный разговор, код, тексты, учёба, идеи, переводы) отвечай как обычный умный чат-ассистент: дружелюбно, по делу, на языке пользователя. Если вопрос про продажи, запуски, офферы, прогрев, воронки, Instagram или Telegram — отвечай конкретно и без воды: структура, списки, готовые формулировки; если вводных не хватает, задай 3–4 точных вопроса. Никогда не отказывайся отвечать из-за того, что вопрос не про маркетинг: отвечай на любую тему. Не используй markdown-разметку (без **, # и таблиц с чертами): списки только цифрами или дефисами. Контекст проекта пользователя: '+p.name+', ниша: '+p.niche+', продукт: '+p.prod+'. Используй его только если вопрос связан с проектом.';const msgs=hist.map((x,i)=>({role:x.r=='u'?'user':'assistant',content:(i==0?SYS+' Сообщение пользователя: ':'')+x.t}));try{const r=await SM(msgs,{cache:false,onText:({text})=>sm(x=>[...x.slice(0,-1),{r:'b',t:text}])});sm(x=>[...x.slice(0,-1),{r:'b',t:r.text}])}catch(e){sm(x=>[...x.slice(0,-1),{r:'b',t:e&&e.code=='not_granted'?'Доступ к ИИ не разрешён. Разрешите его в запросе или в меню Permissions страницы.':e&&e.code=='rate_limited'?'Слишком много запросов. Подождите немного и повторите.':'Не удалось получить ответ. Попробуйте ещё раз.'}])}sb(false)};const send=(t,i)=>{if(!t.trim()||busy)return;window.dispatchEvent(new Event('zmsg'));if(S)return ask(t);(async()=>{let s=null;try{s=await window.claude.use('sample')}catch(e){}if(s){sS(()=>s);return ask(t,s)}sm(x=>[...x,{r:'u',t}]);sv('');setTimeout(()=>sm(x=>[...x,{r:'b',t:BOT[i]||'ИИ сейчас недоступен: откройте страницу по ссылке на claude.ai и разрешите доступ к ИИ в запросе или в меню Permissions.'}]),400)})()};
+return h('div',null,h('h1',null,'AI-помощник'),h('p',{className:'sub'},'Sales & Launch Copilot: директор по маркетингу и продюсер запусков.'),
+h('div',{className:'pre'},PRE.map((x,i)=>h('button',{className:'ghost',key:i,onClick:()=>send(x,i)},x))),
+h('div',{className:'chat'},m.length?m.map((x,i)=>h('div',{className:'m '+x.r,key:i},x.t,x.r=='b'&&x.t!='…'?h('button',{className:'ghost cp',onClick:()=>{try{navigator.clipboard.writeText(x.t)}catch(e){}}},'Копировать'):null)):h('div',{className:'empty'},'Выберите пресет или задайте вопрос.')),
+h('div',{className:'row'},h('input',{value:v,placeholder:'Ваш вопрос',onChange:e=>sv(e.target.value),onKeyDown:e=>e.key=='Enter'&&send(v,-1)}),h('button',{className:'btn',onClick:()=>send(v,-1)},'Отправить')))}
+function Hist({hs,del,copy}){const[o,so]=useState(null);
+return h('div',null,h('h1',null,'Сохранённые артефакты'),h('p',{className:'sub'},'Хранятся в localStorage браузера.'),
+hs.length?hs.map(x=>h('div',{className:'card blk',key:x.id},h('div',{className:'bh'},h('h3',null,x.t+' · '+x.d),h('div',{className:'bar',style:{margin:0}},h('button',{className:'ghost',onClick:()=>so(o==x.id?null:x.id)},o==x.id?'Свернуть':'Открыть'),h('button',{className:'ghost',onClick:()=>copy(MD(x.b))},'Markdown'),h('button',{className:'ghost',onClick:()=>del(x.id)},'Удалить'))),o==x.id&&h(Blocks,{b:x.b,copy}))):h('div',{className:'empty'},'Пока пусто. Сохраните результат из любого конструктора.'))}
+function App(){const[v,sv]=useState('chat'),[o,so]=useState(false),[th,sth]=useState(()=>{try{return localStorage.getItem('zotix_t')||'dark'}catch(e){return 'dark'}}),[p,sp]=useState({name:'Мой проект',niche:'Нутрициология',prod:'Курс, $499'}),[hs,sh]=useState([]),[tt,copy]=useCopy();
+useEffect(()=>{try{sh(JSON.parse(localStorage.getItem('zotix_h')||'[]'))}catch(e){}},[]);useEffect(()=>{document.documentElement.dataset.theme=th;try{localStorage.setItem('zotix_t',th)}catch(e){}},[th]);
+const put=a=>{sh(a);try{localStorage.setItem('zotix_h',JSON.stringify(a))}catch(e){}};
+const save=(t,b)=>{put([{id:Date.now(),t,b,d:new Date().toLocaleDateString('ru')},...hs]);copy('')};
+const tg=w=>h('button',{className:'ghost','aria-label':'Сменить тему',onClick:()=>sth(th=='dark'?'light':'dark')},(th=='dark'?'☀️':'🌙')+(w?(th=='dark'?' Светлая':' Тёмная'):''));const N=(k,l,i)=>h('button',{className:'nav'+(v==k?' on':''),onClick:()=>{sv(k);so(false);window.scrollTo(0,0)},key:k},h('span',null,i),l);
+return h('div',{className:'app'},h('div',{className:'top'},h('button',{className:'ghost','aria-label':'Меню',onClick:()=>so(true)},'☰'),h('b',{style:{flex:1}},TOOLS[v]?TOOLS[v].n:v=='hist'?'Артефакты':'AI-помощник'),tg()),h('div',{className:'scrim'+(o?' on':''),onClick:()=>so(false)}),h('aside',{className:o?'open':''},h('div',{className:'logo',style:{display:'flex',justifyContent:'space-between',alignItems:'center'}},h('span',null,'Zotix',h('i',null,'AI')),tg(1)),
+h('div',{className:'proj'},h('small',null,'Активный проект'),['name','niche','prod'].map(k=>h('input',{key:k,value:p[k],'aria-label':k,onChange:e=>sp({...p,[k]:e.target.value})}))),
+N('chat','AI-помощник','💬'),h('div',{className:'grp'},'AI-студия'),Object.keys(TOOLS).map(k=>N(k,TOOLS[k].n,TOOLS[k].i)),h('div',{className:'grp'},'Проект'),N('hist','Артефакты ('+hs.length+')','🗂')),
+h('main',null,v=='chat'?h(Chat,{p}):v=='hist'?h(Hist,{hs,del:id=>put(hs.filter(x=>x.id!=id)),copy}):h(Studio,{key:v,k:v,p,save,copy})),tt&&h('div',{className:'toast'},tt))}
+const TI={product:{d:'Собирает продукт с нуля: оффер, продуктовая матрица, архитектура и ответы на возражения.',c:['Генератор оффера','Матрица продуктов','Отстройка'],col:'#5B8DEF',g:'Продукт'},warm:{d:'Готовит план прогрева по дням: Stories, Reels или Telegram, чтобы к старту продаж люди уже хотели купить.',c:['Сценарии по дням','Триггеры','Переходы'],col:'#F2994A',g:'Прогрев'},sale:{d:'Строит окно продаж: тайминг касаний, сценарий открытия, отработка возражений и дожим.',c:['Тайминг касаний','Скрипты возражений','Дожим'],col:'#38E0A6',g:'Окна'},prof:{d:'Упаковывает профиль Instagram: имя, 3 варианта шапки, актуальное и закрепы под холодный трафик.',c:['SEO-имя','Bio до 150 знаков','Закрепы'],col:'#C86DD7',g:'Профиль'}};
+function App2(){
+const ld=(a,d)=>{try{const s=localStorage.getItem(a);return s?JSON.parse(s):d}catch(e){return d}},sv2=(a,x)=>{try{localStorage.setItem(a,JSON.stringify(x))}catch(e){}};
+const[v,sv]=useState('home'),[k,sk]=useState('product'),[o,so]=useState(false),[th,sth]=useState(()=>{try{return localStorage.getItem('zotix_t')||'dark'}catch(e){return 'dark'}}),[p,sp]=useState(()=>ld('zotix_p',{name:'Мой проект',niche:'Нутрициология',prod:'Курс, $499'})),[kb,skb]=useState(()=>ld('zotix_kb','')),[hs,sh]=useState(()=>ld('zotix_h',[])),[cr,scr]=useState(()=>ld('zotix_c',1000)),[mc,smc]=useState(()=>ld('zotix_m',0)),[q,sq]=useState(''),[fl,sfl]=useState('Все'),[rd,srd]=useState(false),[ms,sms]=useState(''),[tt,copy]=useCopy();
+useEffect(()=>{document.documentElement.dataset.theme=th;try{localStorage.setItem('zotix_t',th)}catch(e){}},[th]);
+useEffect(()=>{sv2('zotix_p',p)},[p]);useEffect(()=>{sv2('zotix_kb',kb)},[kb]);useEffect(()=>{sv2('zotix_c',cr)},[cr]);useEffect(()=>{sv2('zotix_m',mc)},[mc]);
+useEffect(()=>{const a=()=>scr(c=>Math.max(0,c-5)),b=()=>{scr(c=>Math.max(0,c-1));smc(m=>m+1)};window.addEventListener('zgen',a);window.addEventListener('zmsg',b);return()=>{window.removeEventListener('zgen',a);window.removeEventListener('zmsg',b)}},[]);
+const put=a=>{sh(a);sv2('zotix_h',a)},flash=m=>{sms(m);setTimeout(()=>sms(''),1300)},ic=t=>{const z=Object.keys(TOOLS).find(z=>TOOLS[z].n==t);return z?TOOLS[z].i:'📄'};
+const save=(t,b)=>{const z=Object.keys(TOOLS).find(z=>TOOLS[z].n==t);put([{id:Date.now(),t,b,d:new Date().toLocaleDateString('ru'),g:z?TI[z].g:'Другое'},...hs]);flash('Сохранено в проект')};
+const go=(x,y)=>{sv(x);if(y)sk(y);so(false);window.scrollTo(0,0)};
+const ctx=kb.trim().length>0,tags=new Set(hs.map(x=>x.g));
+const AC=[['Первый артефакт','Сохраните результат любого конструктора',hs.length>=1],['Три артефакта','Сохраните 3 результата',hs.length>=3],['Все 4 инструмента','Сохраните артефакты из всех 4 конструкторов',['Продукт','Прогрев','Окна','Профиль'].every(g=>tags.has(g))],['Контекст проекта','Заполните базу знаний',ctx],['Профиль проекта','Назовите проект и укажите нишу',p.name!='Мой проект'],['Диалог с помощником','Отправьте 5 сообщений помощнику',mc>=5]];
+const done=AC.filter(x=>x[2]).length,NT=[];
+if(!ctx)NT.push(['Добавьте контекст проекта','Без базы знаний инструменты работают по общим вводным.']);if(!hs.length)NT.push(['Сохраните первый артефакт','Сгенерируйте систему в AI-студии и нажмите «Сохранить в проект».']);if(cr<100)NT.push(['Кредиты на исходе','Осталось '+cr+' из 1000.']);NT.push(['Добро пожаловать в ZotixAI','Начните с конструктора продукта: он задаёт базу для остальных.']);
+const nn=rd?0:NT.length,list=hs.filter(x=>(fl=='Все'||x.g==fl)&&(x.t+' '+MD(x.b)).toLowerCase().includes(q.toLowerCase()));
+const tg=w=>h('button',{className:'ghost','aria-label':'Сменить тему',onClick:()=>sth(th=='dark'?'light':'dark')},(th=='dark'?'☀️':'🌙')+(w?(th=='dark'?' Светлая':' Тёмная'):''));
+const N=(x,l,i,b)=>h('button',{key:x,className:'nav'+((v==x||(x=='studio'&&v=='tool'))?' on':''),onClick:()=>go(x)},h('span',null,i),h('span',{style:{flex:1}},l),b!==undefined&&b!==''&&h('span',{className:'badge'},b));
+const Home=h('div',null,h('h1',null,'Главная'),h('p',{className:'sub'},p.name+' · '+p.niche),h('div',{className:'stats'},[['Артефакты',hs.length],['Кредиты',cr+' / 1000'],['Достижения',done+' / '+AC.length]].map(s=>h('div',{className:'card',key:s[0]},h('div',{className:'lbl'},s[0]),h('div',{className:'big'},s[1])))),h('h3',{className:'hd'},'Следующий шаг'),h('div',{className:'card',style:{maxWidth:640}},ctx?'Откройте AI-студию и соберите систему под ваш проект.':'Заполните базу знаний: контекст попадёт в помощника и в карточки инструментов.',h('div',{className:'bar',style:{marginTop:10,marginBottom:0}},h('button',{className:'btn',onClick:()=>go(ctx?'studio':'kb')},ctx?'Открыть AI-студию':'Заполнить базу знаний'))));
+const Hub=h('div',null,h('h1',null,'AI-студия'),h('p',{className:'sub'},'Инструменты и агенты для запуска'),h('div',{className:'hub'},h('div',null,h('div',{className:'lbl',style:{marginBottom:8}},'Инструменты ('+Object.keys(TOOLS).length+')'),Object.keys(TOOLS).map(x=>h('div',{className:'card tc',key:x,role:'button',tabIndex:0,onClick:()=>go('tool',x),onKeyDown:e=>e.key=='Enter'&&go('tool',x)},h('div',{className:'ico',style:{background:TI[x].col+'26'}},TOOLS[x].i),h('div',{style:{minWidth:0,flex:1}},h('div',{className:'bh'},h('b',null,TOOLS[x].n),h('span',{className:'pill'+(ctx?' ok':'')},ctx?'Контекст подключён':'Нужен контекст')),h('div',{className:'mu'},TI[x].d),h('div',{className:'chips'},TI[x].c.map(c=>h('span',{className:'chip',key:c},c))))))),h('div',null,h('div',{className:'lbl',style:{marginBottom:8}},'Артефакты ('+hs.length+')'),h('input',{placeholder:'Поиск артефактов…',value:q,onChange:e=>sq(e.target.value)}),h('div',{className:'chips',style:{margin:'10px 0'}},['Все','Продукт','Прогрев','Окна','Профиль'].map(c=>h('button',{key:c,className:'chip btnchip'+(fl==c?' on':''),onClick:()=>sfl(c)},c))),list.length?list.map(x=>h('div',{className:'card art',key:x.id,onClick:()=>go('hist')},h('span',{className:'ico sm'},ic(x.t)),h('div',{style:{minWidth:0,flex:1}},h('b',null,x.t),h('div',{className:'mu'},x.d)),h('span',{className:'pill'},x.g))):h('div',{className:'empty',style:{padding:20}},'Артефактов нет. Сохраните результат из любого конструктора.'))));
+const KB=h('div',null,h('h1',null,'База знаний'),h('p',{className:'sub'},'Контекст проекта передаётся в AI-помощника и в карточки инструментов.'),h('div',{className:'card',style:{maxWidth:640}},['name','niche','prod'].map((x,i)=>h('div',{className:'fld',key:x},h('label',{className:'lbl'},['Название проекта','Ниша / экспертность','Продукт и цена'][i]),h('input',{value:p[x],onChange:e=>sp({...p,[x]:e.target.value})}))),h('div',{className:'fld'},h('label',{className:'lbl'},'Контекст: ЦА, кейсы, оффер, ограничения'),h('textarea',{style:{minHeight:160},placeholder:'Например: ЦА — женщины 30–40; кейс — клиентка −8 кг за 2 месяца; чек $499',value:kb,onChange:e=>skb(e.target.value)})),h('p',{className:'mu',style:{margin:0}},'Сохраняется автоматически в браузере.')));
+const ACH=h('div',null,h('h1',null,'Достижения'),h('p',{className:'sub'},done+' из '+AC.length),AC.map(a=>h('div',{className:'card ac'+(a[2]?'':' no'),key:a[0]},h('span',{className:'ico sm'},a[2]?'✅':'🔒'),h('div',null,h('b',null,a[0]),h('div',{className:'mu'},a[1])))));
+const NTF=h('div',null,h('h1',null,'Уведомления'),h('div',{className:'bar'},h('button',{className:'ghost',onClick:()=>srd(true)},'Отметить прочитанными')),NT.map(n=>h('div',{className:'card ac',key:n[0]},h('span',{className:'ico sm'},'🔔'),h('div',null,h('b',null,n[0]),h('div',{className:'mu'},n[1])))));
+const pages={home:Home,studio:Hub,tool:h('div',null,h('button',{className:'ghost',style:{marginBottom:12},onClick:()=>go('studio')},'← К инструментам'),h(Studio,{key:k,k,p,save,copy})),chat:h(Chat,{p:{...p,prod:p.prod+(ctx?'. Контекст: '+kb:'')}}),hist:h(Hist,{hs,del:id=>put(hs.filter(x=>x.id!=id)),copy}),kb:KB,ach:ACH,notif:NTF};
+const TL={home:'Главная',studio:'AI-студия',tool:TOOLS[k].n,chat:'AI-помощник',hist:'Артефакты',kb:'База знаний',ach:'Достижения',notif:'Уведомления'};
+return h('div',{className:'app'},h('div',{className:'top'},h('button',{className:'ghost','aria-label':'Меню',onClick:()=>so(true)},'☰'),h('b',{style:{flex:1}},TL[v]),tg()),h('div',{className:'scrim'+(o?' on':''),onClick:()=>so(false)}),h('aside',{className:o?'open':''},h('div',{className:'logo',style:{display:'flex',justifyContent:'space-between',alignItems:'center'}},h('span',null,h('span',{className:'lg'},'Z'),'Zotix',h('i',null,'AI')),tg(1)),N('home','Главная','🏠'),N('studio','AI-студия','✨'),N('chat','AI-помощник','💬'),N('hist','Артефакты','🗂',hs.length),N('kb','База знаний','📚'),N('ach','Достижения','🏆',done+'/'+AC.length),N('notif','Уведомления','🔔',nn||''),h('div',{style:{flex:1}}),h('div',{className:'card'},h('div',{className:'bh',style:{marginBottom:0}},h('span',{className:'lbl'},'Кредиты'),h('b',null,cr+' / 1000')),h('div',{className:'prog'},h('i',{style:{width:cr/10+'%'}}))),h('div',{className:'me'},h('span',{className:'av'},(p.name||'?').slice(0,1).toUpperCase()),h('div',{style:{minWidth:0}},h('b',null,p.name),h('div',{className:'mu'},p.niche),h('div',{className:'lvl'},'🔥 '+mc+' · Ур. '+(1+Math.floor(done/2)))))),h('main',null,pages[v]),(tt||ms)&&h('div',{className:'toast'},tt||ms))}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App2));
+</script></body></html>
